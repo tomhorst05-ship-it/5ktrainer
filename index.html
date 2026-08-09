@@ -1,140 +1,119 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adaptive 5K Run & Strength Trainer</title>
+  <title>Adaptive 5K Coach</title>
   <style>
     :root {
-      --bg-color: #0f172a;
-      --card-bg: #1e293b;
-      --card-border: #334155;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --accent-green: #10b981;
-      --accent-purple: #8b5cf6;
-      --accent-amber: #f59e0b;
-      --accent-red: #ef4444;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --input-bg: #0f172a;
+      --bg-color: #0f172a; --card-bg: #1e293b; --card-border: #334155;
+      --primary: #3b82f6; --primary-hover: #2563eb;
+      --accent-green: #10b981; --accent-purple: #8b5cf6;
+      --text-main: #f8fafc; --text-muted: #94a3b8; --input-bg: #0f172a;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 80px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 60px; line-height: 1.5; }
 
-    /* Header */
-    .header { background: rgba(15, 23, 42, 0.85); border-bottom: 1px solid var(--card-border); padding: 16px; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    /* Header & Badges */
+    .header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid var(--card-border); padding: 16px; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
     .header-content { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .app-title { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
-    .app-title svg { color: var(--primary); }
-    .goal-badge { background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: #60a5fa; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+    .app-title { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 700; color: #fff; }
+    .goal-badge { background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
     
-    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .container { max-width: 900px; margin: 20px auto; padding: 0 16px; }
 
-    /* Progress Tracker Card */
-    .progress-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
-    .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
-    .progress-title { font-size: 1.05rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
-    .progress-title svg { color: var(--accent-green); }
-    .progress-bar-container { background: rgba(15, 23, 42, 0.8); border-radius: 12px; height: 16px; width: 100%; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 16px; }
-    .progress-bar-fill { background: linear-gradient(90deg, var(--primary) 0%, var(--accent-green) 100%); height: 100%; width: 0%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
-    .progress-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
-    .stat-box { background: rgba(15, 23, 42, 0.5); padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.03); }
-    .stat-box label { display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .stat-box span { font-size: 1.15rem; font-weight: 700; color: var(--text-main); }
+    /* Coach Feedback Banner */
+    .coach-card { background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(15, 23, 42, 0.9) 100%); border: 1px solid rgba(16, 185, 129, 0.3); border-left: 4px solid var(--accent-green); border-radius: 12px; padding: 16px; margin-bottom: 20px; display: flex; gap: 14px; align-items: flex-start; }
+    .coach-card.warning { border-left-color: #f59e0b; background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(15, 23, 42, 0.9) 100%); }
+    .coach-icon { font-size: 1.5rem; }
+    .coach-text h4 { font-size: 0.95rem; color: #fff; margin-bottom: 4px; }
+    .coach-text p { font-size: 0.88rem; color: var(--text-muted); }
 
-    /* Tabs */
-    .tab-bar { display: flex; gap: 8px; background: var(--card-bg); padding: 6px; border-radius: 14px; border: 1px solid var(--card-border); margin-bottom: 24px; overflow-x: auto; scrollbar-width: none; }
-    .tab-bar::-webkit-scrollbar { display: none; }
-    .tab-btn { flex: 1; padding: 10px 16px; border: none; background: transparent; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 120px; }
-    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
+    /* Progress Tracker */
+    .progress-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+    .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 600; }
+    .progress-bar-container { background: var(--input-bg); border-radius: 10px; height: 12px; width: 100%; overflow: hidden; margin-bottom: 12px; }
+    .progress-bar-fill { background: linear-gradient(90deg, var(--primary) 0%, var(--accent-green) 100%); height: 100%; width: 0%; transition: width 0.4s ease; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-box { background: rgba(15,23,42,0.5); padding: 8px; border-radius: 8px; text-align: center; }
+    .stat-box label { display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+    .stat-box span { font-size: 1.1rem; font-weight: 700; color: var(--text-main); }
 
-    /* Personal Coach Insight Box */
-    .coach-card { background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%); border: 1px solid rgba(59, 130, 246, 0.3); border-left: 5px solid var(--primary); border-radius: 16px; padding: 20px; margin-bottom: 24px; display: flex; gap: 16px; align-items: flex-start; box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
-    .coach-avatar { background: rgba(59, 130, 246, 0.15); color: #60a5fa; padding: 14px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; }
-    .coach-text h4 { font-size: 1.1rem; color: #93c5fd; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; font-weight: 700; }
-    .coach-text p { font-size: 0.95rem; color: var(--text-main); line-height: 1.6; }
+    /* Tabs Navigation */
+    .tab-bar { display: flex; gap: 8px; background: var(--card-bg); padding: 6px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--card-border); }
+    .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; color: var(--text-muted); font-weight: 600; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
 
-    /* Pace Cards Grid */
-    .pace-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
-    .pace-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 18px; position: relative; overflow: hidden; }
-    .pace-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--primary); opacity: 0.5; }
-    .pace-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
-    .pace-value { font-size: 1.5rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.5px; }
-    .pace-sub { font-size: 0.8rem; color: #64748b; margin-top: 4px; }
+    /* Paces */
+    .pace-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+    .pace-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px; text-align: center; }
+    .pace-title { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+    .pace-value { font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
 
-    /* Week Selector */
-    .week-selector { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; background: var(--card-bg); padding: 14px 20px; border-radius: 16px; border: 1px solid var(--card-border); box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 12px;}
-    .week-selector select { background: var(--input-bg); color: #fff; border: 1px solid var(--card-border); padding: 10px 16px; border-radius: 10px; font-size: 1rem; font-weight: 600; outline: none; cursor: pointer; flex-grow: 1; }
+    /* Week Selector & Print */
+    .week-nav-container { display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); padding: 12px; border-radius: 12px; border: 1px solid var(--card-border); margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .week-nav-group { display: flex; align-items: center; gap: 8px; }
+    .week-btn { background: var(--input-bg); color: #fff; border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .week-btn:hover { background: var(--primary); border-color: var(--primary); }
+    .week-select { background: var(--input-bg); color: #fff; border: 1px solid var(--card-border); padding: 8px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; min-width: 250px; }
+    .print-btn { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .print-btn:hover { background: rgba(16, 185, 129, 0.3); }
 
-    /* Daily List */
-    .daily-grid { display: flex; flex-direction: column; gap: 16px; }
-    .day-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; transition: transform 0.2s ease, border-color 0.2s ease; position: relative; }
-    .day-card:hover { border-color: #475569; }
-    .day-card.completed { border-left: 5px solid var(--accent-green); background: linear-gradient(to right, rgba(16, 185, 129, 0.05), var(--card-bg) 20%); }
-    .day-card.modified { border-left: 5px solid var(--accent-purple); }
-    .day-card.skipped { border-left: 5px solid var(--accent-red); opacity: 0.8; }
-
-    .day-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-    .day-name { font-weight: 700; font-size: 1.15rem; color: #fff; letter-spacing: -0.3px; }
-    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 6px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .badge-planned { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
-    .badge-completed { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .badge-modified { background: rgba(139, 92, 246, 0.15); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.3); }
-    .badge-skipped { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-
-    .workout-description { font-size: 0.95rem; color: var(--text-main); margin-bottom: 16px; line-height: 1.5; }
-    .workout-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tag { font-size: 0.75rem; padding: 4px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #e2e8f0; font-weight: 500; }
-
-    .logged-summary { background: rgba(15, 23, 42, 0.6); border-radius: 12px; padding: 14px; margin-bottom: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; border: 1px solid rgba(255,255,255,0.03); }
-    .logged-item span { display: block; color: var(--text-muted); font-size: 0.75rem; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .logged-item strong { color: #fff; font-size: 1.05rem; }
-
-    .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
-    .action-btn { flex: 1; min-width: 140px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: #60a5fa; padding: 12px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease; }
-    .action-btn:hover { background: rgba(59, 130, 246, 0.2); transform: translateY(-1px); }
-    .btn-quick-done { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #34d399; }
-    .btn-quick-done:hover { background: rgba(16, 185, 129, 0.25); }
-
-    /* Modal / Form */
-    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-    .modal-overlay.open { opacity: 1; pointer-events: auto; }
-    .modal-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); transform: translateY(20px); transition: transform 0.3s ease; }
-    .modal-overlay.open .modal-card { transform: translateY(0); }
+    /* Daily Grid */
+    .daily-grid { display: flex; flex-direction: column; gap: 12px; }
+    .day-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .day-card.completed { border-left: 4px solid var(--accent-green); opacity: 0.85; }
     
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    .modal-header h3 { font-size: 1.25rem; font-weight: 700; color: #fff; }
-    .close-btn { background: rgba(255,255,255,0.05); border: none; color: var(--text-muted); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; transition: background 0.2s; }
-    .close-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
-
-    .form-group { margin-bottom: 20px; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .form-control { width: 100%; background: var(--input-bg); border: 1px solid var(--card-border); color: #fff; padding: 12px 16px; border-radius: 10px; font-size: 1rem; outline: none; transition: border-color 0.2s; }
-    .form-control:focus { border-color: var(--primary); }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .day-header { display: flex; justify-content: space-between; align-items: center; }
+    .day-name { font-weight: 700; font-size: 1.05rem; }
+    .workout-desc { font-size: 0.9rem; color: var(--text-muted); }
     
-    .sweet-spot-badge { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.4); font-weight: 700; margin-left: 8px; vertical-align: middle; }
-    .btn-submit { width: 100%; background: var(--primary); color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 1.05rem; cursor: pointer; margin-top: 10px; transition: background 0.2s; }
-    .btn-submit:hover { background: var(--primary-hover); }
+    .action-group { display: flex; gap: 8px; margin-top: 4px; }
+    .btn-quick { flex: 1; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid transparent; padding: 8px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn-quick:hover { background: rgba(16, 185, 129, 0.3); }
+    .btn-log { flex: 1; background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid transparent; padding: 8px; border-radius: 8px; font-weight: 600; cursor: pointer; }
 
-    /* Settings & Bank */
-    .bank-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .bank-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; transition: transform 0.2s; }
-    .bank-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .bank-type { font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--primary); margin-bottom: 6px; letter-spacing: 0.5px; }
-    .bank-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: #fff; }
-    .bank-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+    /* Modal Form */
+    .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; z-index: 1000; transition: 0.2s; padding: 16px; }
+    .modal.open { opacity: 1; pointer-events: auto; }
+    .modal-content { background: var(--card-bg); width: 100%; max-width: 450px; border-radius: 16px; padding: 20px; border: 1px solid var(--card-border); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; margin-bottom: 4px; color: var(--text-muted); }
+    .form-control { width: 100%; background: var(--input-bg); color: #fff; border: 1px solid var(--card-border); padding: 10px; border-radius: 8px; }
+    .btn-submit { width: 100%; background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; margin-top: 10px; cursor: pointer; }
+
+    /* Print Specific Styles */
+    #printWeekTitle { display: none; }
     
-    .settings-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
-    .settings-card h3 { margin-bottom: 16px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+    @media print {
+      @page { margin: 0.5in; size: letter portrait; }
+      body, html { background: #ffffff !important; color: #000000 !important; font-size: 11pt; padding: 0; margin: 0; }
+      
+      /* Hide UI elements */
+      .header, .tab-bar, .progress-card, .coach-card, .week-nav-container, .action-group, .modal, button { display: none !important; }
+      
+      /* Print title */
+      #printWeekTitle { display: block !important; font-size: 18pt; font-weight: bold; text-align: center; margin-bottom: 15pt; border-bottom: 2px solid #000; padding-bottom: 6px; color: #000 !important; }
+      
+      .pace-grid { grid-template-columns: repeat(4, 1fr) !important; margin-bottom: 15pt; gap: 8px; }
+      .pace-card { border: 1px solid #777 !important; background: #f8f8f8 !important; padding: 6px; box-shadow: none !important; }
+      .pace-title { color: #333 !important; font-size: 8pt; font-weight: bold; }
+      .pace-value { color: #000 !important; font-size: 12pt; font-weight: bold; }
+      
+      .daily-grid { display: block !important; }
+      .day-card { border: 1px solid #666 !important; background: #ffffff !important; color: #000000 !important; margin-bottom: 10pt; page-break-inside: avoid; box-shadow: none !important; border-left: 1px solid #666 !important; border-radius: 4px; padding: 10px; }
+      .day-name { color: #000 !important; font-size: 11pt; font-weight: bold; margin-bottom: 2pt; }
+      .workout-desc { color: #222 !important; font-size: 10pt; }
+      
+      .tab-content { display: block !important; }
+      #settingsTab { display: none !important; }
+    }
 
     @media (max-width: 600px) {
-      .form-row { grid-template-columns: 1fr; gap: 12px; }
-      .logged-summary { grid-template-columns: 1fr 1fr; }
       .pace-grid { grid-template-columns: 1fr 1fr; }
-      .btn-group { flex-direction: column; }
+      .stats-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -142,645 +121,492 @@
 
   <header class="header">
     <div class="header-content">
-      <div class="app-title">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        <span>Adaptive 5K Coach</span>
-      </div>
-      <div class="goal-badge" id="headerGoal">Target: 26:00 (Aug 31 – Oct 31)</div>
+      <div class="app-title">🏃‍♂️ Adaptive 5K Coach</div>
+      <div class="goal-badge" id="headerGoal">Goal: Sub-26:00</div>
     </div>
   </header>
 
   <div class="container">
+    
+    <!-- Coach Feedback -->
+    <div class="coach-card" id="coachBanner">
+      <div class="coach-icon" id="coachIcon">👋</div>
+      <div class="coach-text">
+        <h4 id="coachTitle">Ready to start training?</h4>
+        <p id="coachMsg">Tap "Quick Done" on days you finish as planned. Use "Log Details" for a 5-second entry if a run felt too hard or too easy.</p>
+      </div>
+    </div>
 
-    <!-- GOAL PROGRESS TRACKER -->
+    <!-- Progress Tracker -->
     <div class="progress-card">
       <div class="progress-header">
-        <div class="progress-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-          Road to Oct 31 Goal
-        </div>
-        <span style="font-size: 0.9rem; color: var(--primary); font-weight: 700;" id="progressPct">0% Complete</span>
+        <span>Training Block Progress</span>
+        <span id="progPct" style="color:var(--primary);">0%</span>
       </div>
-
       <div class="progress-bar-container">
-        <div class="progress-bar-fill" id="progressBarFill"></div>
+        <div class="progress-bar-fill" id="progFill"></div>
       </div>
-
-      <div class="progress-stats-grid">
-        <div class="stat-box">
-          <label>Logged Miles</label>
-          <span id="statLoggedMiles">0.0 / 115 mi</span>
-        </div>
-        <div class="stat-box">
-          <label>Avg Logged Pace</label>
-          <span id="statAvgPace">--:-- /mi</span>
-        </div>
-        <div class="stat-box">
-          <label>Pace Target Gap</label>
-          <span id="statPaceGap">-- sec</span>
-        </div>
-        <div class="stat-box">
-          <label>Workouts Done</label>
-          <span id="statCompletedDays">0 / 63</span>
-        </div>
+      <div class="stats-grid">
+        <div class="stat-box"><label>Workouts Done</label><span id="statDays">0 / 63</span></div>
+        <div class="stat-box"><label>Avg RPE Effort</label><span id="statEffort">- / 10</span></div>
+        <div class="stat-box"><label>Avg Pace</label><span id="statPace">--:--</span></div>
       </div>
     </div>
 
     <nav class="tab-bar">
-      <button class="tab-btn active" onclick="switchTab('scheduleTab')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-        Weekly Plan
-      </button>
-      <button class="tab-btn" onclick="switchTab('bankTab')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-        Workout Bank
-      </button>
-      <button class="tab-btn" onclick="switchTab('settingsTab')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-        Settings
-      </button>
+      <button class="tab-btn active" onclick="switchTab('scheduleTab')">Schedule</button>
+      <button class="tab-btn" onclick="switchTab('settingsTab')">Goals & Settings</button>
     </nav>
 
-    <!-- TAB 1: WEEKLY PLAN & LOGGING -->
+    <!-- SCHEDULE TAB -->
     <div id="scheduleTab" class="tab-content">
       
-      <!-- Personal Coach Insight Box -->
-      <div class="coach-card">
-        <div class="coach-avatar" id="coachIcon">👟</div>
-        <div class="coach-text">
-          <h4 id="coachTitle">Coach Feedback: Ready for Kickoff</h4>
-          <p id="coachDesc">Welcome to your sub-26:00 5K program! Hit 'Quick Done ⚡' to log workouts instantly, or tap 'Log Details' to enter your RPE Effort from your Apple Watch. Let's get to work.</p>
-        </div>
-      </div>
-
-      <!-- Current Paces -->
       <div class="pace-grid">
-        <div class="pace-card">
-          <div class="pace-title">Target 5K Pace</div>
-          <div class="pace-value" id="targetPaceVal">8:22/mi</div>
-          <div class="pace-sub">Sub-26:00 pace</div>
-        </div>
-        <div class="pace-card">
-          <div class="pace-title">Speed Intervals</div>
-          <div class="pace-value" id="speedPaceVal">8:07/mi</div>
-          <div class="pace-sub">Mon speed target</div>
-        </div>
-        <div class="pace-card">
-          <div class="pace-title">Tempo Run Pace</div>
-          <div class="pace-value" id="tempoPaceVal">8:37/mi</div>
-          <div class="pace-sub">Thu sustained pace</div>
-        </div>
-        <div class="pace-card">
-          <div class="pace-title">Easy / Long Pace</div>
-          <div class="pace-value" id="easyPaceVal">10:30/mi</div>
-          <div class="pace-sub">Wed & Sat endurance</div>
-        </div>
+        <div class="pace-card"><div class="pace-title">Target Pace</div><div class="pace-value" id="valTarget">8:22</div></div>
+        <div class="pace-card"><div class="pace-title">Speed Pace</div><div class="pace-value" id="valSpeed">8:07</div></div>
+        <div class="pace-card"><div class="pace-title">Tempo Pace</div><div class="pace-value" id="valTempo">8:37</div></div>
+        <div class="pace-card"><div class="pace-title">Easy Pace</div><div class="pace-value" id="valEasy">10:30</div></div>
       </div>
 
-      <!-- Week Selector -->
-      <div class="week-selector">
-        <div style="font-weight: 700; font-size: 1.05rem;">Select Training Week</div>
-        <select id="weekDropdown" onchange="changeWeek(this.value)">
-          <option value="1">Week 1 (Aug 31 - Sep 6) • Base</option>
-          <option value="2">Week 2 (Sep 7 - Sep 13) • Base</option>
-          <option value="3">Week 3 (Sep 14 - Sep 20) • Base</option>
-          <option value="4">Week 4 (Sep 21 - Sep 27) • Build</option>
-          <option value="5">Week 5 (Sep 28 - Oct 4) • Build</option>
-          <option value="6">Week 6 (Oct 5 - Oct 11) • Build</option>
-          <option value="7">Week 7 (Oct 12 - Oct 18) • Peak</option>
-          <option value="8">Week 8 (Oct 19 - Oct 25) • Taper</option>
-          <option value="9">Week 9 (Oct 26 - Oct 31) • Race Week</option>
-        </select>
+      <!-- Navigation & Print -->
+      <div class="week-nav-container">
+        <div class="week-nav-group">
+          <button class="week-btn" onclick="changeWeekOffset(-1)">&#8592; Prev</button>
+          <select class="week-select" id="weekSelect" onchange="renderWeek(this.value)">
+            <!-- Populated Dynamically based on Race Date -->
+          </select>
+          <button class="week-btn" onclick="changeWeekOffset(1)">Next &#8594;</button>
+        </div>
+        <button class="print-btn" onclick="triggerPrint()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Print PDF
+        </button>
       </div>
 
-      <!-- Daily List Container -->
+      <!-- Print Title (Hidden in web UI) -->
+      <div id="printWeekTitle">Training Schedule - Week X</div>
+
       <div id="dailyGrid" class="daily-grid"></div>
     </div>
 
-    <!-- TAB 2: WORKOUT BANK -->
-    <div id="bankTab" class="tab-content" style="display: none;">
-      <h2 style="margin-bottom: 12px; font-size: 1.4rem;">Workout Bank</h2>
-      <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">
-        Reference these routines when modifying your schedule. The engine integrates Nourish Move Love (NML) strength workouts to build durability without compromising running recovery.
-      </p>
-      <div class="bank-grid" id="bankContainer"></div>
-    </div>
-
-    <!-- TAB 3: SETTINGS & GOALS -->
-    <div id="settingsTab" class="tab-content" style="display: none;">
-      <div class="settings-card">
-        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Program Goals</h3>
-        <div class="form-row" style="margin-top: 16px;">
-          <div class="form-group" style="margin-bottom: 0;">
-            <label>Current Baseline 5K (Minutes)</label>
-            <input type="number" id="cfgCurrent5k" class="form-control" value="28" step="0.1" onchange="updateBaseGoals()">
-          </div>
-          <div class="form-group" style="margin-bottom: 0;">
-            <label>Target 5K Goal (Minutes)</label>
-            <input type="number" id="cfgTarget5k" class="form-control" value="26" step="0.1" onchange="updateBaseGoals()">
-          </div>
+    <!-- SETTINGS TAB -->
+    <div id="settingsTab" class="tab-content" style="display:none;">
+      
+      <div class="progress-card">
+        <h3 style="margin-bottom: 12px;">Race Settings</h3>
+        <div class="form-group">
+          <label>Target Race Date (Schedules all 9 weeks back from this date)</label>
+          <input type="date" id="cfgRaceDate" class="form-control" onchange="updateRaceDate()">
         </div>
       </div>
 
-      <!-- Cross-Device Sync Card -->
-      <div class="settings-card">
-        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Backup & Sync Data</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; line-height: 1.5;">
-          Export your training file to save your progress, or import it on another device (e.g. laptop to iPhone) to keep your schedule synced securely without an account.
+      <div class="progress-card">
+        <h3 style="margin-bottom: 12px;">Data Backup & Transfer</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+          Your data lives strictly in this browser. To move it to another device, export it here, email it to yourself, and import it on the other device.
         </p>
-        <div class="form-row">
-          <button class="action-btn" onclick="exportDataJSON()">Export Backup File</button>
-          <button class="action-btn" onclick="document.getElementById('importJsonInput').click()">Import Backup File</button>
-          <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importDataJSON(event)">
+        <div style="display: flex; gap: 10px;">
+          <button onclick="exportData()" style="flex:1; padding:10px; border-radius:8px; border:none; background:var(--primary); color:#fff; font-weight:bold; cursor:pointer;">Export Backup</button>
+          <button onclick="document.getElementById('importFile').click()" style="flex:1; padding:10px; border-radius:8px; border:1px solid var(--primary); background:transparent; color:var(--primary); font-weight:bold; cursor:pointer;">Import Backup</button>
+          <input type="file" id="importFile" style="display:none;" accept=".json" onchange="importData(event)">
+        </div>
+        <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--card-border);">
+           <button onclick="resetData()" style="padding:10px; width: 100%; border-radius:8px; border:1px solid #ef4444; background:transparent; color:#ef4444; font-weight:bold; cursor:pointer;">⚠️ Factory Reset All Logs</button>
         </div>
       </div>
-
-      <div class="settings-card">
-        <button class="action-btn" style="background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #f87171; font-weight: 700;" onclick="clearAllData()">
-          Reset All Logs & Start Over
-        </button>
-      </div>
     </div>
+
   </div>
 
-  <!-- LOG WORKOUT MODAL -->
-  <div class="modal-overlay" id="logModal" onclick="if(event.target===this) closeModal()">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="modalDayTitle">Log Details</h3>
-        <button class="close-btn" onclick="closeModal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
-      </div>
-
-      <form id="logForm" onsubmit="handleLogSubmit(event)">
-        <input type="hidden" id="modalWeekKey">
-        <input type="hidden" id="modalDayIdx">
-
+  <!-- SIMPLE LOG MODAL -->
+  <div class="modal" id="logModal">
+    <div class="modal-content">
+      <h3 style="margin-bottom:16px;" id="modalTitle">Log Workout</h3>
+      
+      <form onsubmit="saveLog(event)">
+        <input type="hidden" id="modalKey">
+        
         <div class="form-group">
-          <label>Workout Status</label>
-          <select id="modalStatus" class="form-control" onchange="toggleModalFields()">
-            <option value="completed">✅ Completed as Planned</option>
-            <option value="modified">🔄 Swapped / Modified Routine</option>
-            <option value="skipped">❌ Skipped / Missed</option>
-            <option value="rest">🧘‍♂️ Rest Day Taken</option>
+          <label>How hard was it? (RPE 1-10) *Crucial for adaptive pacing*</label>
+          <select id="modalRpe" class="form-control">
+            <option value="6" selected>6 - Normal / As Expected</option>
+            <option value="3">3 - Very Easy</option>
+            <option value="4">4 - Easy</option>
+            <option value="8">8 - Very Hard / Exhausting</option>
+            <option value="10">10 - Max Effort</option>
           </select>
         </div>
 
-        <div class="form-group" id="bankSelectorGroup" style="display: none;">
-          <label>Select Routine from Bank</label>
-          <select id="modalBankSelect" class="form-control"></select>
+        <div class="form-group">
+          <label>Avg Heart Rate (BPM - Optional)</label>
+          <input type="number" id="modalHr" class="form-control" placeholder="e.g. 155">
         </div>
 
-        <div id="watchMetricsGroup">
-          <div class="form-group" style="background: rgba(16, 185, 129, 0.1); padding: 16px; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.3); margin-bottom: 24px;">
-            <label style="color: #34d399; display: flex; align-items: center;">
-              RPE Effort Rating (1 - 10) <span class="sweet-spot-badge">CORE METRIC</span>
-            </label>
-            <select id="modalRPE" class="form-control" style="background: rgba(15, 23, 42, 0.8); margin-top: 8px;">
-              <option value="2">1-3: Light / Very Easy / Recovery</option>
-              <option value="4">4-5: Moderate / Conversational</option>
-              <option value="6" selected>6-7: Hard / Tempo / Threshold</option>
-              <option value="8">8-9: Very Hard / Gasping for Air</option>
-              <option value="10">10: Absolute Max Effort / Exhaustion</option>
-            </select>
-            <span style="font-size:0.8rem; color: var(--text-muted); display:block; margin-top:8px; line-height: 1.4;">Rate how this felt. This single number tells the Coach Engine 90% of what it needs to adapt your paces.</span>
+        <div class="form-group" style="display:flex; gap:10px;">
+          <div style="flex:1;">
+            <label>Distance (mi)</label>
+            <input type="number" step="0.1" id="modalDist" class="form-control" placeholder="e.g. 3.1">
           </div>
-
-          <h4 style="margin: 0 0 12px 0; color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;">Optional Apple Watch Data</h4>
-          
-          <div class="form-row">
-            <div class="form-group">
-              <label>Distance (Miles)</label>
-              <input type="number" id="modalDist" class="form-control" step="0.01" placeholder="e.g. 3.0">
-            </div>
-            <div class="form-group">
-              <label>Pace (MM:SS)</label>
-              <input type="text" id="modalPace" class="form-control" placeholder="e.g. 8:30">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Average Heart Rate (BPM)</label>
-            <input type="number" id="modalAvgHR" class="form-control" placeholder="e.g. 158">
+          <div style="flex:1;">
+            <label>Pace</label>
+            <input type="text" id="modalPace" class="form-control" placeholder="8:30">
           </div>
         </div>
 
-        <button type="submit" class="btn-submit">Save Workout Data</button>
+        <div style="display:flex; gap:10px; margin-top:20px;">
+          <button type="button" onclick="closeModal()" style="flex:1; background:transparent; color:var(--text-muted); border:1px solid var(--card-border); border-radius:8px; cursor:pointer;">Cancel</button>
+          <button type="submit" class="btn-submit" style="flex:2; margin:0;">Save & Adapt</button>
+        </div>
       </form>
     </div>
   </div>
 
   <script>
-    // 1. STATE MANAGEMENT
-    let state = {
-      current5k: 28.0,
-      target5k: 26.0,
-      selectedWeek: 1,
-      modifier: 1.0, 
-      logs: {} // Holds user data keyed by `w{week}_d{day}`
-    };
-
-    // 2. WORKOUT BANK (For swapping)
-    const WORKOUT_BANK = [
-      { id: "nml_arms_core", type: "Strength", title: "NML Arms & Core", desc: "Dumbbell upper body & core conditioning (20-30 min)." },
-      { id: "nml_legs", type: "Strength", title: "NML Leg Day Strength", desc: "Lower body heavy strength: squats, lunges, deadlifts (30 min)." },
-      { id: "nml_fullbody", type: "Strength", title: "NML Full Body Strength", desc: "Compound movements for full body endurance (30 min)." },
-      { id: "nml_core", type: "Strength", title: "NML Core Routine", desc: "Targeted ab & lower back stability routine (10-15 min)." },
-      { id: "run_speed", type: "Running", title: "Speed Intervals", desc: "Fast pace repetitions with active recovery." },
-      { id: "run_tempo", type: "Running", title: "Tempo Run", desc: "Sustained threshold effort." },
-      { id: "run_easy", type: "Running", title: "Easy Aerobic Run", desc: "Conversational pace." },
-      { id: "cross_bike", type: "Cross-Train", title: "Cycling / Spin", desc: "Low impact aerobic session." }
+    const SCHEDULE = [
+      { week: 1, days: [ { d: "Mon", t: "Speed + NML Arms", sub: "6x400m @ Speed Pace + NML Arms" }, { d: "Tue", t: "NML Leg Day", sub: "Dumbbell lower body" }, { d: "Wed", t: "Easy Run + NML Core", sub: "3.0 mi Easy + NML Core" }, { d: "Thu", t: "Tempo Run", sub: "1mi WU, 1.5mi Tempo, 1mi CD" }, { d: "Fri", t: "NML Full Body", sub: "Full body dumbbell circuit" }, { d: "Sat", t: "Long Run", sub: "3.5 mi @ Easy Pace" }, { d: "Sun", t: "Rest", sub: "Active recovery" } ] },
+      { week: 2, days: [ { d: "Mon", t: "Speed + NML Arms", sub: "8x400m @ Speed Pace + NML Arms" }, { d: "Tue", t: "NML Leg Day", sub: "Lower body strength" }, { d: "Wed", t: "Easy Run + NML Core", sub: "3.0 mi Easy + NML Core" }, { d: "Thu", t: "Tempo Run", sub: "1mi WU, 2.0mi Tempo, 1mi CD" }, { d: "Fri", t: "NML Full Body", sub: "Full body strength" }, { d: "Sat", t: "Long Run", sub: "4.0 mi @ Easy Pace" }, { d: "Sun", t: "Rest", sub: "Active recovery" } ] },
+      { week: 3, days: [ { d: "Mon", t: "Speed + NML Arms", sub: "5x600m @ Speed Pace + NML Arms" }, { d: "Tue", t: "NML Leg Day", sub: "Lower body strength" }, { d: "Wed", t: "Easy Run + NML Core", sub: "3.0 mi Easy + NML Core" }, { d: "Thu", t: "Tempo Run", sub: "1mi WU, 2.0mi Tempo, 1mi CD" }, { d: "Fri", t: "NML Full Body", sub: "Full body strength" }, { d: "Sat", t: "Long Run", sub: "4.5 mi @ Easy Pace" }, { d: "Sun", t: "Rest", sub: "Active recovery" } ] },
+      { week: 4, days: [ { d: "Mon", t: "Speed + NML Arms", sub: "4x800m @ Speed Pace + NML Arms" }, { d: "Tue", t: "NML Leg Day", sub: "Lower body strength" }, { d: "Wed", t: "Easy Run + NML Core", sub: "3.0 mi Easy + NML Core" }, { d: "Thu", t: "Tempo Run", sub: "1mi WU, 2.5mi Tempo, 1mi CD" }, { d: "Fri", t: "NML Full Body", sub: "Full body strength" }, { d: "Sat", t: "Long Run", sub: "5.0 mi @ Easy Pace" }, { d: "Sun", t: "Rest", sub: "Active recovery" } ] },
+      { week: 5, days: [ { d: "Mon", t: "Speed + NML Arms", sub: "5x800m @ Speed Pace + NML Arms" }, { d: "Tue", t: "NML Leg Day", sub: "Lower body strength" }, { d: "Wed", t: "Easy Run + NML Core", sub: "3.0 mi Easy + NML Core" }, { d: "Thu", t: "Tempo Run", sub: "1mi WU, 2.5mi Tempo, 1mi CD" }, { d: "Fri", t: "NML Full Body", sub: "Full body strength" }, { d: "Sat", t: "Long Run", sub: "5.5 mi @ Easy Pace" }, { d: "Sun", t: "Rest", sub: "Active recovery" } ] },
+      { week: 6, days: [ { d: "Mon", t: "Speed + NML Arms", sub: "3x1000m @ Speed Pace + NML Arms" }, { d: "Tue", t: "NML Leg Day", sub: "Lower body strength" }, { d: "Wed", t: "Easy Run + NML Core", sub: "3.0 mi Easy + NML Core" }, { d: "Thu", t: "Tempo Run", sub: "1mi WU, 3.0mi Tempo, 1mi CD" }, { d: "Fri", t: "NML Full Body", sub: "Full body strength" }, { d: "Sat", t: "Long Run", sub: "6.0 mi @ Easy Pace" }, { d: "Sun", t: "Rest", sub: "Active recovery" } ] },
+      { week: 7, days: [ { d: "Mon", t: "Speed + NML Arms", sub: "4x1000m @ Speed Pace + NML Arms" }, { d: "Tue", t: "NML Leg Day", sub: "Lower body strength" }, { d: "Wed", t: "Easy Run + NML Core", sub: "3.0 mi Easy + NML Core" }, { d: "Thu", t: "Tempo Run", sub: "1mi WU, 3.0mi Tempo, 1mi CD" }, { d: "Fri", t: "NML Full Body", sub: "Full body strength" }, { d: "Sat", t: "Long Run", sub: "6.5 mi @ Easy Pace" }, { d: "Sun", t: "Rest", sub: "Active recovery" } ] },
+      { week: 8, days: [ { d: "Mon", t: "Speed + NML Arms", sub: "3x800m @ Speed Pace + NML Arms" }, { d: "Tue", t: "NML Leg Day", sub: "Lower body strength" }, { d: "Wed", t: "Easy Run + NML Core", sub: "3.0 mi Easy + NML Core" }, { d: "Thu", t: "Tempo Run", sub: "1mi WU, 2.0mi Tempo, 1mi CD" }, { d: "Fri", t: "NML Full Body", sub: "Full body strength" }, { d: "Sat", t: "Long Run", sub: "5.0 mi @ Easy Pace" }, { d: "Sun", t: "Rest", sub: "Active recovery" } ] },
+      { week: 9, days: [ { d: "Mon", t: "Light Strides", sub: "4x400m strides + light Arms" }, { d: "Tue", t: "Mobility", sub: "Foam roll & stretch" }, { d: "Wed", t: "Shakeout", sub: "2.0 mi easy" }, { d: "Thu", t: "Pickups", sub: "1.5 mi easy w/ 4x30s pickups" }, { d: "Fri", t: "Rest", sub: "Hydrate" }, { d: "Sat", t: "🏁 RACE DAY", sub: "Sub-26:00 5K Goal!" }, { d: "Sun", t: "Recovery", sub: "Walk & stretch" } ] }
     ];
 
-    // 3. MASTER 9-WEEK SCHEDULE
-    // Accurately maps the user request: 4 Runs (Mon Speed, Wed Easy, Thu Tempo, Sat Long) 
-    // + NML Strength (Mon Arm, Tue Leg, Wed Core, Fri Full).
-    const SCHEDULE_BASE = [
-      { week: 1, days: [ { day: "Monday", title: "Speed Run + NML Arms", desc: "6x400m @ Speed Pace + NML Arms & Core.", tags: ["Speed", "Upper Body"] }, { day: "Tuesday", title: "NML Leg Day", desc: "Heavy dumbbell lower body (squats, lunges).", tags: ["Strength", "Legs"] }, { day: "Wednesday", title: "Easy Run + NML Core", desc: "3.0 mi @ Easy Pace + 15m NML Core.", tags: ["Easy Run", "Core"] }, { day: "Thursday", title: "Tempo Run", desc: "1 mi WU, 1.5 mi @ Tempo Pace, 1 mi CD.", tags: ["Tempo"] }, { day: "Friday", title: "NML Full Body", desc: "Full body dumbbell circuit.", tags: ["Strength", "Full Body"] }, { day: "Saturday", title: "Long Run", desc: "3.5 mi @ Easy Pace.", tags: ["Long Run"] }, { day: "Sunday", title: "Rest / Walk", desc: "Active recovery and mobility.", tags: ["Rest"] } ] },
-      { week: 2, days: [ { day: "Monday", title: "Speed Run + NML Arms", desc: "8x400m @ Speed Pace + NML Arms.", tags: ["Speed", "Upper Body"] }, { day: "Tuesday", title: "NML Leg Day", desc: "Lower body strength focus.", tags: ["Strength", "Legs"] }, { day: "Wednesday", title: "Easy Run + NML Core", desc: "3.0 mi @ Easy Pace + NML Core.", tags: ["Easy Run", "Core"] }, { day: "Thursday", title: "Tempo Run", desc: "1 mi WU, 2.0 mi Tempo, 1 mi CD.", tags: ["Tempo"] }, { day: "Friday", title: "NML Full Body", desc: "Full body strength.", tags: ["Strength", "Full Body"] }, { day: "Saturday", title: "Long Run", desc: "4.0 mi @ Easy Pace.", tags: ["Long Run"] }, { day: "Sunday", title: "Rest / Walk", desc: "Active recovery.", tags: ["Rest"] } ] },
-      { week: 3, days: [ { day: "Monday", title: "Speed Run + NML Arms", desc: "5x600m @ Speed Pace + NML Arms.", tags: ["Speed", "Upper Body"] }, { day: "Tuesday", title: "NML Leg Day", desc: "Lower body strength focus.", tags: ["Strength", "Legs"] }, { day: "Wednesday", title: "Easy Run + NML Core", desc: "3.0 mi @ Easy Pace + NML Core.", tags: ["Easy Run", "Core"] }, { day: "Thursday", title: "Tempo Run", desc: "1 mi WU, 2.0 mi Tempo, 1 mi CD.", tags: ["Tempo"] }, { day: "Friday", title: "NML Full Body", desc: "Full body strength.", tags: ["Strength", "Full Body"] }, { day: "Saturday", title: "Long Run", desc: "4.5 mi @ Easy Pace.", tags: ["Long Run"] }, { day: "Sunday", title: "Rest / Walk", desc: "Active recovery.", tags: ["Rest"] } ] },
-      { week: 4, days: [ { day: "Monday", title: "Speed Run + NML Arms", desc: "4x800m @ Speed Pace + NML Arms.", tags: ["Speed", "Upper Body"] }, { day: "Tuesday", title: "NML Leg Day", desc: "Lower body strength.", tags: ["Strength", "Legs"] }, { day: "Wednesday", title: "Easy Run + NML Core", desc: "3.0 mi @ Easy Pace + NML Core.", tags: ["Easy Run", "Core"] }, { day: "Thursday", title: "Tempo Run", desc: "1 mi WU, 2.5 mi Tempo, 1 mi CD.", tags: ["Tempo"] }, { day: "Friday", title: "NML Full Body", desc: "Full body strength.", tags: ["Strength", "Full Body"] }, { day: "Saturday", title: "Long Run", desc: "5.0 mi @ Easy Pace.", tags: ["Long Run"] }, { day: "Sunday", title: "Rest / Walk", desc: "Rest & recover.", tags: ["Rest"] } ] },
-      { week: 5, days: [ { day: "Monday", title: "Speed Run + NML Arms", desc: "5x800m @ Speed Pace + NML Arms.", tags: ["Speed", "Upper Body"] }, { day: "Tuesday", title: "NML Leg Day", desc: "Lower body strength.", tags: ["Strength", "Legs"] }, { day: "Wednesday", title: "Easy Run + NML Core", desc: "3.0 mi @ Easy Pace + NML Core.", tags: ["Easy Run", "Core"] }, { day: "Thursday", title: "Tempo Run", desc: "1 mi WU, 2.5 mi Tempo, 1 mi CD.", tags: ["Tempo"] }, { day: "Friday", title: "NML Full Body", desc: "Full body strength.", tags: ["Strength", "Full Body"] }, { day: "Saturday", title: "Long Run", desc: "5.5 mi @ Easy Pace.", tags: ["Long Run"] }, { day: "Sunday", title: "Rest / Walk", desc: "Active recovery.", tags: ["Rest"] } ] },
-      { week: 6, days: [ { day: "Monday", title: "Speed Run + NML Arms", desc: "3x1000m @ Speed Pace + NML Arms.", tags: ["Speed", "Upper Body"] }, { day: "Tuesday", title: "NML Leg Day", desc: "Lower body strength.", tags: ["Strength", "Legs"] }, { day: "Wednesday", title: "Easy Run + NML Core", desc: "3.0 mi @ Easy Pace + NML Core.", tags: ["Easy Run", "Core"] }, { day: "Thursday", title: "Tempo Run", desc: "1 mi WU, 3.0 mi Tempo, 1 mi CD.", tags: ["Tempo"] }, { day: "Friday", title: "NML Full Body", desc: "Full body strength.", tags: ["Strength", "Full Body"] }, { day: "Saturday", title: "Long Run", desc: "6.0 mi @ Easy Pace.", tags: ["Long Run"] }, { day: "Sunday", title: "Rest / Walk", desc: "Rest day.", tags: ["Rest"] } ] },
-      { week: 7, days: [ { day: "Monday", title: "Speed Run + NML Arms", desc: "4x1000m @ Speed Pace + NML Arms.", tags: ["Speed", "Upper Body"] }, { day: "Tuesday", title: "NML Leg Day", desc: "Peak lower body strength.", tags: ["Strength", "Legs"] }, { day: "Wednesday", title: "Easy Run + NML Core", desc: "3.0 mi @ Easy Pace + NML Core.", tags: ["Easy Run", "Core"] }, { day: "Thursday", title: "Tempo Run", desc: "1 mi WU, 3.0 mi Tempo, 1 mi CD.", tags: ["Tempo"] }, { day: "Friday", title: "NML Full Body", desc: "Full body strength.", tags: ["Strength", "Full Body"] }, { day: "Saturday", title: "Long Run", desc: "Peak Long Run: 6.5 mi @ Easy Pace.", tags: ["Long Run", "Peak"] }, { day: "Sunday", title: "Rest / Walk", desc: "Active recovery.", tags: ["Rest"] } ] },
-      { week: 8, days: [ { day: "Monday", title: "Speed Run + NML Arms", desc: "3x800m @ Speed Pace + NML Arms.", tags: ["Speed", "Upper Body", "Taper"] }, { day: "Tuesday", title: "NML Leg Day", desc: "Lighter lower body strength.", tags: ["Strength", "Legs"] }, { day: "Wednesday", title: "Easy Run + NML Core", desc: "3.0 mi @ Easy Pace + NML Core.", tags: ["Easy Run", "Core"] }, { day: "Thursday", title: "Tempo Run", desc: "1 mi WU, 2.0 mi Tempo, 1 mi CD.", tags: ["Tempo"] }, { day: "Friday", title: "NML Full Body", desc: "Lighter bodyweight / mobility focus.", tags: ["Strength", "Full Body"] }, { day: "Saturday", title: "Long Run", desc: "Taper Long Run: 5.0 mi @ Easy Pace.", tags: ["Long Run", "Taper"] }, { day: "Sunday", title: "Rest / Walk", desc: "Complete rest or walk.", tags: ["Rest"] } ] },
-      { week: 9, days: [ { day: "Monday", title: "Light Strides + Arms", desc: "4x400m light strides + NML Arms.", tags: ["Race Week", "Speed"] }, { day: "Tuesday", title: "Light Mobility", desc: "Foam rolling & stretching (No heavy weights).", tags: ["Mobility"] }, { day: "Wednesday", title: "Shakeout Run", desc: "2.0 mi easy shakeout.", tags: ["Easy Run"] }, { day: "Thursday", title: "Light Pickups", desc: "1.5 mi easy w/ 4x30s pickups.", tags: ["Race Prep"] }, { day: "Friday", title: "Rest Day", desc: "Rest, hydrate, and prep gear.", tags: ["Rest"] }, { day: "Saturday", title: "🏁 5K RACE DAY!", desc: "Target Goal: Sub-26:00 (8:22/mi). Trust your training!", tags: ["RACE DAY!"] }, { day: "Sunday", title: "Recovery Walk", desc: "Gentle walk & stretch.", tags: ["Recovery"] } ] }
-    ];
+    let appData = { logs: {}, curWeek: 1, raceDate: null };
+    let dynamicWeekStrings = [];
 
-    window.onload = function() {
-      loadLocalStorage();
-      populateBankUI();
-      recalculateAdaptations();
-      renderCurrentWeek();
-      updateProgressTracker();
-    };
-
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
-      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById(tabId).style.display = 'block';
-      event.currentTarget.classList.add('active');
-    }
-
-    function getPaces() {
-      // Clamp modifier between 0.9 (much faster) and 1.10 (much slower) for safety
-      let safeModifier = Math.max(0.9, Math.min(state.modifier, 1.10));
-      const tgtSec = ((state.target5k * 60) / 3.10686) * safeModifier;
-      const curSec = ((state.current5k * 60) / 3.10686) * safeModifier;
-
-      function fmt(sec) {
-        const m = Math.floor(sec / 60);
-        const s = Math.round(sec % 60);
-        return `${m}:${s < 10 ? '0' : ''}${s}/mi`;
-      }
-      return { target: fmt(tgtSec), speed: fmt(tgtSec - 15), tempo: fmt(tgtSec + 15), easy: fmt(curSec + 90) };
-    }
-
-    function recalculateAdaptations() {
-      let highFatigueCount = 0;
-      let strongWorkoutCount = 0;
-      let skippedCount = 0;
-      let totalPaceSec = 0;
-      let paceEntries = 0;
-
-      // Analyze Log History
-      Object.keys(state.logs).forEach(key => {
-        const log = state.logs[key];
-        if (log.status === 'completed' || log.status === 'modified') {
-          const rpe = parseInt(log.rpe) || 0;
-          const hr = parseInt(log.avgHR) || 0;
-          
-          if (rpe >= 8 || hr > 165) highFatigueCount++;
-          else if (rpe > 0 && rpe <= 5) strongWorkoutCount++;
-
-          if (log.pace && log.pace.includes(':')) {
-            const parts = log.pace.split(':');
-            const sec = parseInt(parts[0]) * 60 + parseInt(parts[1]);
-            if (!isNaN(sec)) { totalPaceSec += sec; paceEntries++; }
-          }
-        } else if (log.status === 'skipped') {
-          skippedCount++;
-        }
-      });
-
-      // Adaptive Logic
-      let newModifier = 1.0;
-      if (highFatigueCount > strongWorkoutCount) newModifier = 1.025; // Ease 2.5%
-      else if (strongWorkoutCount > highFatigueCount && strongWorkoutCount >= 2) newModifier = 0.985; // Sharpen 1.5%
-      state.modifier = newModifier;
-
-      // Update UI Paces
-      const paces = getPaces();
-      document.getElementById('targetPaceVal').innerText = paces.target;
-      document.getElementById('speedPaceVal').innerText = paces.speed;
-      document.getElementById('tempoPaceVal').innerText = paces.tempo;
-      document.getElementById('easyPaceVal').innerText = paces.easy;
-
-      // Coach Voice Logic
-      const coachTitle = document.getElementById('coachTitle');
-      const coachDesc = document.getElementById('coachDesc');
-      const coachIcon = document.getElementById('coachIcon');
-      const targetRacePaceSec = (state.target5k * 60) / 3.10686;
-
-      if (skippedCount >= 2) {
-        coachIcon.innerText = "⚠️";
-        coachTitle.innerText = "Coach: Focus on Consistency";
-        coachDesc.innerText = `You missed ${skippedCount} workouts recently. Don't worry and DO NOT try to double up to make up for it! Just prioritize Saturday's long run and keep the pace very relaxed.`;
-      } else if (highFatigueCount > 0 && highFatigueCount >= strongWorkoutCount) {
-        coachIcon.innerText = "🛡️";
-        coachTitle.innerText = "Coach: Recovery Buffer Applied";
-        coachDesc.innerText = `You logged high effort levels (RPE 8+) recently. I've eased your upcoming pace targets by 2.5% to protect your legs. Keep Wednesday strictly conversational.`;
-      } else if (paceEntries >= 2) {
-        const avgSec = totalPaceSec / paceEntries;
-        const diffSec = Math.round(avgSec - targetRacePaceSec);
-        if (diffSec <= 0) {
-          coachIcon.innerText = "🔥";
-          coachTitle.innerText = "Coach: Ahead of Schedule!";
-          coachDesc.innerText = `Great work! Your average logged pace is currently running faster than your target goal. Make sure you don't race your training—keep easy runs easy.`;
-        } else {
-          coachIcon.innerText = "📈";
-          coachTitle.innerText = "Coach: Trust the Process";
-          coachDesc.innerText = `You are currently ${diffSec} sec/mi off sub-26:00 pace. This is completely normal! Trust the progressive weekly mileage to build your endurance and bring that pace down.`;
-        }
-      } else {
-        coachIcon.innerText = "👟";
-        coachTitle.innerText = "Coach: Ready to Build";
-        coachDesc.innerText = `Welcome to your 5K block! Use 'Quick Done' to check off days fast, or log your RPE (1-10 Effort) to let the engine auto-calibrate your week.`;
-      }
-    }
-
-    function renderCurrentWeek() {
-      const weekData = SCHEDULE_BASE.find(w => w.week == state.selectedWeek);
-      const container = document.getElementById('dailyGrid');
-      container.innerHTML = '';
-
-      weekData.days.forEach((day, idx) => {
-        const logKey = `w${state.selectedWeek}_d${idx}`;
-        const log = state.logs[logKey];
-
-        let statusClass = 'planned';
-        let statusText = 'Planned';
-        let isDone = false;
-        
-        if (log) {
-          if (log.status === 'completed') { statusClass = 'completed'; statusText = 'Completed'; isDone = true; }
-          else if (log.status === 'modified') { statusClass = 'modified'; statusText = 'Swapped'; isDone = true; }
-          else if (log.status === 'skipped') { statusClass = 'skipped'; statusText = 'Skipped'; }
-          else if (log.status === 'rest') { statusClass = 'completed'; statusText = 'Rest Taken'; isDone = true; }
-        }
-
-        const card = document.createElement('div');
-        card.className = `day-card ${statusClass}`;
-
-        let loggedInfoHTML = '';
-        if (log && isDone && (log.dist || log.pace || log.avgHR || log.rpe)) {
-          loggedInfoHTML = `
-            <div class="logged-summary">
-              ${log.dist ? `<div class="logged-item"><span>Dist:</span><strong>${log.dist} mi</strong></div>` : ''}
-              ${log.pace ? `<div class="logged-item"><span>Pace:</span><strong>${log.pace}</strong></div>` : ''}
-              ${log.avgHR ? `<div class="logged-item"><span>Avg HR:</span><strong>${log.avgHR} bpm</strong></div>` : ''}
-              ${log.rpe ? `<div class="logged-item"><span>Effort:</span><strong>${log.rpe}/10</strong></div>` : ''}
-            </div>
-          `;
-        }
-
-        let tagsHTML = day.tags.map(t => `<span class="tag">${t}</span>`).join('');
-
-        card.innerHTML = `
-          <div class="day-header">
-            <span class="day-name">${day.day}</span>
-            <span class="status-badge badge-${statusClass}">${statusText}</span>
-          </div>
-          <div class="workout-description">
-            <strong>${log && log.workoutName ? log.workoutName : day.title}</strong><br>
-            <span style="color: var(--text-muted); font-size: 0.9rem;">${day.desc}</span>
-          </div>
-          <div class="workout-tags">${tagsHTML}</div>
-          ${loggedInfoHTML}
-          <div class="btn-group">
-            <button class="action-btn btn-quick-done" onclick="quickCheckoff(${state.selectedWeek}, ${idx})">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-              ${isDone ? 'Undo' : 'Quick Done'}
-            </button>
-            <button class="action-btn" onclick="openLogModal(${state.selectedWeek}, ${idx}, '${day.day}')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-              ${log ? 'Edit Log Details' : 'Log Details'}
-            </button>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function changeWeek(wNum) {
-      state.selectedWeek = parseInt(wNum);
-      renderCurrentWeek();
-    }
-
-    function quickCheckoff(week, dayIdx) {
-      const logKey = `w${week}_d${dayIdx}`;
-      const baseDay = SCHEDULE_BASE.find(w => w.week == week).days[dayIdx];
+    function init() {
+      const saved = localStorage.getItem('5k_app_v2');
+      if(saved) appData = JSON.parse(saved);
       
-      // If it exists and is done/modified, remove it (Undo behavior)
-      if (state.logs[logKey] && (state.logs[logKey].status === 'completed' || state.logs[logKey].status === 'modified')) {
-        delete state.logs[logKey];
-      } else {
-        // Quick complete - defaults to standard 6/10 RPE
-        state.logs[logKey] = {
-          status: 'completed',
-          workoutName: baseDay.title,
-          dist: '', pace: '', avgHR: '',
-          rpe: '6' 
-        };
+      if(!appData.raceDate) {
+        let defaultDate = new Date();
+        defaultDate.setDate(defaultDate.getDate() + 63); // +9 weeks
+        appData.raceDate = defaultDate.toISOString().split('T')[0];
       }
-
-      saveLocalStorage();
-      recalculateAdaptations();
-      renderCurrentWeek();
-      updateProgressTracker();
+      
+      document.getElementById('cfgRaceDate').value = appData.raceDate;
+      updateDynamicDates();
+      renderWeek(appData.curWeek);
     }
 
-    function updateProgressTracker() {
-      let totalMiles = 0;
-      let completedDays = 0;
-      let paceTotalSec = 0;
-      let paceCount = 0;
+    function switchTab(id) {
+      document.querySelectorAll('.tab-content').forEach(e => e.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(e => e.classList.remove('active'));
+      document.getElementById(id).style.display = 'block';
+      event.target.classList.add('active');
+    }
 
-      Object.values(state.logs).forEach(log => {
-        if (log.status === 'completed' || log.status === 'modified') {
-          completedDays++;
-          if (log.dist) totalMiles += parseFloat(log.dist) || 0;
-          if (log.pace && log.pace.includes(':')) {
-            const parts = log.pace.split(':');
-            const sec = (parseInt(parts[0]) * 60) + parseInt(parts[1]);
-            if (!isNaN(sec)) { paceTotalSec += sec; paceCount++; }
-          }
+    function updateRaceDate() {
+      appData.raceDate = document.getElementById('cfgRaceDate').value;
+      localStorage.setItem('5k_app_v2', JSON.stringify(appData));
+      updateDynamicDates();
+      renderWeek(appData.curWeek);
+    }
+
+    function updateDynamicDates() {
+      if(!appData.raceDate) return;
+      
+      let [y, m, d] = appData.raceDate.split('-');
+      let raceD = new Date(y, m-1, d);
+      
+      document.getElementById('headerGoal').innerText = `Race: ${raceD.toLocaleDateString('en-US', {month:'short', day:'numeric'})}`;
+
+      let dayOfWeek = raceD.getDay();
+      let mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      
+      let raceWeekMonday = new Date(raceD);
+      raceWeekMonday.setDate(raceD.getDate() + mondayOffset);
+
+      let select = document.getElementById('weekSelect');
+      select.innerHTML = '';
+      dynamicWeekStrings = [];
+
+      for(let w = 1; w <= 9; w++) {
+        let mon = new Date(raceWeekMonday);
+        mon.setDate(raceWeekMonday.getDate() - ((9-w)*7));
+        let sun = new Date(mon);
+        sun.setDate(mon.getDate() + 6);
+        
+        let str = `${mon.toLocaleDateString('en-US', {month:'short', day:'numeric'})} - ${sun.toLocaleDateString('en-US', {month:'short', day:'numeric'})}`;
+        dynamicWeekStrings[w] = str;
+
+        let opt = document.createElement('option');
+        opt.value = w;
+        opt.innerText = `Week ${w} (${str})`;
+        if(w == appData.curWeek) opt.selected = true;
+        select.appendChild(opt);
+      }
+    }
+
+    function changeWeekOffset(offset) {
+      let nextW = parseInt(appData.curWeek) + offset;
+      if (nextW >= 1 && nextW <= 9) {
+        document.getElementById('weekSelect').value = nextW;
+        renderWeek(nextW);
+      }
+    }
+
+    function renderWeek(wNum) {
+      appData.curWeek = parseInt(wNum);
+      localStorage.setItem('5k_app_v2', JSON.stringify(appData));
+      
+      document.getElementById('printWeekTitle').innerText = `Training Schedule - Week ${wNum} (${dynamicWeekStrings[wNum]})`;
+
+      const week = SCHEDULE.find(w => w.week == wNum);
+      const grid = document.getElementById('dailyGrid');
+      grid.innerHTML = '';
+
+      week.days.forEach((day, i) => {
+        const key = `w${wNum}_d${i}`;
+        const log = appData.logs[key];
+        const isDone = !!log;
+        
+        let html = `
+          <div class="day-card ${isDone ? 'completed' : ''}">
+            <div class="day-header">
+              <span class="day-name">${day.d}: <span style="font-weight:600;">${day.t}</span></span>
+              ${isDone ? '<span style="font-size:0.8rem;color:var(--accent-green);">✓ Logged</span>' : ''}
+            </div>
+            <div class="workout-desc">${day.sub}</div>
+        `;
+
+        if (isDone && log.type === 'detail') {
+          html += `<div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
+            RPE: ${log.rpe}/10 | ${log.dist ? `Dist: ${log.dist}mi | ` : ''} ${log.hr ? `HR: ${log.hr}bpm` : ''}
+          </div>`;
         }
+
+        if (!isDone) {
+          html += `
+            <div class="action-group">
+              <button class="btn-quick" onclick="quickDone('${key}')">⚡ Quick Done</button>
+              <button class="btn-log" onclick="openLog('${key}', '${day.d}', '${day.t}')">📝 Log Details</button>
+            </div>`;
+        } else {
+          html += `<div class="action-group"><button class="btn-log" onclick="clearLog('${key}')">Undo / Re-log</button></div>`;
+        }
+
+        html += `</div>`;
+        grid.innerHTML += html;
       });
 
-      const totalTargetMiles = 115.0; // Rough 9-week volume estimation
-      const pct = Math.min(100, Math.round((totalMiles / totalTargetMiles) * 100));
-
-      document.getElementById('progressBarFill').style.width = pct + '%';
-      document.getElementById('progressPct').innerText = pct + '% Built';
-      document.getElementById('statLoggedMiles').innerText = `${totalMiles.toFixed(1)} / 115 mi`;
-      document.getElementById('statCompletedDays').innerText = `${completedDays} / 63`;
-
-      const targetSec = (state.target5k * 60) / 3.10686;
-      if (paceCount > 0) {
-        const avgSec = paceTotalSec / paceCount;
-        const m = Math.floor(avgSec / 60);
-        const s = Math.round(avgSec % 60);
-        document.getElementById('statAvgPace').innerText = `${m}:${s < 10 ? '0' : ''}${s} /mi`;
-        
-        const diff = Math.round(avgSec - targetSec);
-        document.getElementById('statPaceGap').innerText = diff > 0 ? `+${diff}s pace gap` : `${Math.abs(diff)}s ahead!`;
-      } else {
-        document.getElementById('statAvgPace').innerText = `--:-- /mi`;
-        document.getElementById('statPaceGap').innerText = `-- sec`;
-      }
+      calcEngine();
     }
 
-    function openLogModal(week, dayIdx, dayName) {
-      document.getElementById('modalWeekKey').value = week;
-      document.getElementById('modalDayIdx').value = dayIdx;
-      document.getElementById('modalDayTitle').innerText = `Log Details - ${dayName}`;
+    function quickDone(key) {
+      appData.logs[key] = { type: 'quick' };
+      localStorage.setItem('5k_app_v2', JSON.stringify(appData));
+      renderWeek(appData.curWeek);
+    }
 
-      const logKey = `w${week}_d${dayIdx}`;
-      const existing = state.logs[logKey];
+    function clearLog(key) {
+      delete appData.logs[key];
+      localStorage.setItem('5k_app_v2', JSON.stringify(appData));
+      renderWeek(appData.curWeek);
+    }
 
-      if (existing) {
-        document.getElementById('modalStatus').value = existing.status || 'completed';
-        document.getElementById('modalDist').value = existing.dist || '';
-        document.getElementById('modalPace').value = existing.pace || '';
-        document.getElementById('modalAvgHR').value = existing.avgHR || '';
-        document.getElementById('modalRPE').value = existing.rpe || '6';
-      } else {
-        document.getElementById('logForm').reset();
-        document.getElementById('modalStatus').value = 'completed';
-      }
-
-      populateBankDropdown();
-      toggleModalFields();
+    function openLog(key, dayName, dayTitle) {
+      document.getElementById('modalKey').value = key;
+      document.getElementById('modalTitle').innerText = `Log ${dayName}: ${dayTitle}`;
+      
+      const log = appData.logs[key] || {};
+      document.getElementById('modalRpe').value = log.rpe || "6";
+      document.getElementById('modalHr').value = log.hr || "";
+      document.getElementById('modalDist').value = log.dist || "";
+      document.getElementById('modalPace').value = log.pace || "";
+      
       document.getElementById('logModal').classList.add('open');
     }
 
-    function closeModal() { document.getElementById('logModal').classList.remove('open'); }
-
-    function toggleModalFields() {
-      const status = document.getElementById('modalStatus').value;
-      document.getElementById('bankSelectorGroup').style.display = (status === 'modified') ? 'block' : 'none';
-      document.getElementById('watchMetricsGroup').style.display = (status === 'skipped' || status === 'rest') ? 'none' : 'block';
+    function closeModal() {
+      document.getElementById('logModal').classList.remove('open');
     }
 
-    function populateBankDropdown() {
-      const select = document.getElementById('modalBankSelect');
-      select.innerHTML = '';
-      WORKOUT_BANK.forEach(item => {
-        const opt = document.createElement('option');
-        opt.value = item.title;
-        opt.innerText = `[${item.type}] ${item.title}`;
-        select.appendChild(opt);
-      });
-    }
-
-    function handleLogSubmit(e) {
+    function saveLog(e) {
       e.preventDefault();
-      const week = document.getElementById('modalWeekKey').value;
-      const dayIdx = document.getElementById('modalDayIdx').value;
-      const logKey = `w${week}_d${dayIdx}`;
-      const status = document.getElementById('modalStatus').value;
-
-      let workoutName = (status === 'modified') ? document.getElementById('modalBankSelect').value : SCHEDULE_BASE.find(w => w.week == week).days[dayIdx].title;
-
-      state.logs[logKey] = {
-        status: status,
-        workoutName: workoutName,
+      const key = document.getElementById('modalKey').value;
+      appData.logs[key] = {
+        type: 'detail',
+        rpe: document.getElementById('modalRpe').value,
+        hr: document.getElementById('modalHr').value,
         dist: document.getElementById('modalDist').value,
         pace: document.getElementById('modalPace').value,
-        avgHR: document.getElementById('modalAvgHR').value,
-        rpe: document.getElementById('modalRPE').value
       };
-
-      saveLocalStorage();
-      recalculateAdaptations();
-      renderCurrentWeek();
-      updateProgressTracker();
+      localStorage.setItem('5k_app_v2', JSON.stringify(appData));
       closeModal();
+      renderWeek(appData.curWeek);
     }
 
-    function populateBankUI() {
-      const container = document.getElementById('bankContainer');
-      container.innerHTML = '';
-      WORKOUT_BANK.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'bank-card';
-        card.innerHTML = `<div class="bank-type">${item.type}</div><div class="bank-title">${item.title}</div><div class="bank-desc">${item.desc}</div>`;
-        container.appendChild(card);
+    function calcEngine() {
+      let daysLogged = Object.keys(appData.logs).length;
+      let hardCount = 0;
+      let easyCount = 0;
+      let sumRpe = 0;
+      let rpeEntries = 0;
+      
+      Object.values(appData.logs).forEach(log => {
+        if(log.type === 'detail') {
+          let r = parseInt(log.rpe);
+          sumRpe += r; rpeEntries++;
+          if (r >= 8 || parseInt(log.hr) > 165) hardCount++;
+          if (r <= 5) easyCount++;
+        }
       });
+
+      let mod = 1.0;
+      if (hardCount > easyCount) mod = 1.025;
+      else if (easyCount >= 2 && easyCount > hardCount) mod = 0.985;
+      
+      let sec = (26.0 * 60 / 3.10686) * mod;
+      
+      const fmt = (s) => `${Math.floor(s/60)}:${Math.round(s%60).toString().padStart(2,'0')}`;
+      
+      document.getElementById('valTarget').innerText = fmt(sec);
+      document.getElementById('valSpeed').innerText = fmt(sec - 15);
+      document.getElementById('valTempo').innerText = fmt(sec + 15);
+      document.getElementById('valEasy').innerText = fmt(((28*60)/3.10686)*mod + 90);
+
+      const cBox = document.getElementById('coachBanner');
+      const cIcon = document.getElementById('coachIcon');
+      const cTitle = document.getElementById('coachTitle');
+      const cMsg = document.getElementById('coachMsg');
+
+      if (hardCount > easyCount) {
+        cBox.className = 'coach-card warning'; cIcon.innerText = "⚠️";
+        cTitle.innerText = "Fatigue Detected";
+        cMsg.innerText = "High effort recorded. Target paces have been eased by 2.5% to protect your legs. Keep easy days TRULY easy.";
+      } else if (easyCount >= 2) {
+        cBox.className = 'coach-card'; cIcon.innerText = "🚀";
+        cTitle.innerText = "Looking Strong!";
+        cMsg.innerText = "Workouts feeling manageable! I've sharpened your pace targets slightly to keep pushing you toward sub-26.";
+      } else if (daysLogged > 0) {
+        cBox.className = 'coach-card'; cIcon.innerText = "📊";
+        cTitle.innerText = "On Track";
+        cMsg.innerText = "Paces are holding steady. Great job maintaining the consistency. Keep utilizing the Quick Done button.";
+      } else {
+        cBox.className = 'coach-card'; cIcon.innerText = "👋";
+        cTitle.innerText = "Ready to start training?";
+        cMsg.innerText = "Tap Quick Done when you finish a workout as planned. Only log details if it felt exceptionally hard or easy.";
+      }
+
+      document.getElementById('progPct').innerText = Math.round((daysLogged / 63)*100) + "%";
+      document.getElementById('progFill').style.width = (daysLogged / 63)*100 + "%";
+      document.getElementById('statDays').innerText = `${daysLogged} / 63`;
+      document.getElementById('statEffort').innerText = rpeEntries ? (sumRpe/rpeEntries).toFixed(1) + " / 10" : "--";
     }
 
-    function updateBaseGoals() {
-      state.current5k = parseFloat(document.getElementById('cfgCurrent5k').value) || 28.0;
-      state.target5k = parseFloat(document.getElementById('cfgTarget5k').value) || 26.0;
-      document.getElementById('headerGoal').innerText = `Target: ${state.target5k.toFixed(2)}:00 (Aug 31 – Oct 31)`;
-      saveLocalStorage();
-      recalculateAdaptations();
-      renderCurrentWeek();
-      updateProgressTracker();
+    // PRINTING FUNCTIONALITY WITH FALLBACK SHEET
+    function triggerPrint() {
+      // First attempt native window.print()
+      try {
+        let printSucceeded = window.print();
+        if (printSucceeded !== false) return;
+      } catch (e) {
+        console.warn("Direct window.print() blocked. Opening fallback print window.");
+      }
+
+      // Fallback: Open clean printable sheet in new window
+      const wNum = appData.curWeek;
+      const week = SCHEDULE.find(w => w.week == wNum);
+      const dateStr = dynamicWeekStrings[wNum] || "";
+
+      let targetPace = document.getElementById('valTarget').innerText;
+      let speedPace = document.getElementById('valSpeed').innerText;
+      let tempoPace = document.getElementById('valTempo').innerText;
+      let easyPace = document.getElementById('valEasy').innerText;
+
+      let printHTML = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Training Schedule - Week ${wNum}</title>
+          <style>
+            body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 20px; color: #000; }
+            h1 { text-align: center; font-size: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 15px; }
+            .pace-grid { display: flex; justify-content: space-between; margin-bottom: 20px; background: #f0f0f0; padding: 10px; border-radius: 6px; }
+            .pace-box { text-align: center; }
+            .pace-box div:first-child { font-size: 10px; text-transform: uppercase; color: #555; font-weight: bold; }
+            .pace-box div:last-child { font-size: 16px; font-weight: bold; }
+            .day-card { border: 1px solid #999; border-radius: 6px; padding: 12px; margin-bottom: 10px; }
+            .day-title { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+            .day-desc { font-size: 12px; color: #333; }
+            @media print { button { display: none; } }
+          </style>
+        </head>
+        <body>
+          <button onclick="window.print()" style="margin-bottom:15px; padding:10px 20px; font-weight:bold; cursor:pointer;">🖨️ Print This Page / Save PDF</button>
+          <h1>5K Training Schedule - Week ${wNum} (${dateStr})</h1>
+          <div class="pace-grid">
+            <div class="pace-box"><div>Target 5K Pace</div><div>${targetPace}/mi</div></div>
+            <div class="pace-box"><div>Speed Pace</div><div>${speedPace}/mi</div></div>
+            <div class="pace-box"><div>Tempo Pace</div><div>${tempoPace}/mi</div></div>
+            <div class="pace-box"><div>Easy Pace</div><div>${easyPace}/mi</div></div>
+          </div>
+          <div>
+            ${week.days.map(d => `
+              <div class="day-card">
+                <div class="day-title">${d.d}: ${d.t}</div>
+                <div class="day-desc">${d.sub}</div>
+              </div>
+            `).join('')}
+          </div>
+        </body>
+        </html>
+      `;
+
+      let printWin = window.open('', '_blank');
+      if (printWin) {
+        printWin.document.write(printHTML);
+        printWin.document.close();
+        setTimeout(() => printWin.print(), 300);
+      } else {
+        alert("Please allow popups for this site to generate the printable PDF sheet.");
+      }
     }
 
-    // Export / Import Data JSON
-    function exportDataJSON() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state));
-      const anchor = document.createElement('a');
-      anchor.setAttribute("href", dataStr);
-      anchor.setAttribute("download", "5k_training_backup.json");
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
+    // Export / Import
+    function exportData() {
+      const data = JSON.stringify(appData);
+      const blob = new Blob([data], {type: "application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = "5k_coach_backup.json";
+      a.click();
     }
 
-    function importDataJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+    function importData(e) {
+      const file = e.target.files[0];
+      if(!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = (ev) => {
         try {
-          const imported = JSON.parse(e.target.result);
-          if(imported && imported.logs) {
-            state = imported;
-            saveLocalStorage();
-            window.location.reload(); // Quick reset UI
-          }
+          appData = JSON.parse(ev.target.result);
+          localStorage.setItem('5k_app_v2', JSON.stringify(appData));
+          updateDynamicDates();
+          document.getElementById('weekSelect').value = appData.curWeek;
+          renderWeek(appData.curWeek);
+          alert("Backup Restored!");
         } catch(err) { alert("Invalid backup file."); }
       };
       reader.readAsText(file);
     }
 
-    function saveLocalStorage() { localStorage.setItem('5k_adaptive_state_v2', JSON.stringify(state)); }
-
-    function loadLocalStorage() {
-      const saved = localStorage.getItem('5k_adaptive_state_v2');
-      if (saved) {
-        try {
-          state = JSON.parse(saved);
-          document.getElementById('cfgCurrent5k').value = state.current5k || 28;
-          document.getElementById('cfgTarget5k').value = state.target5k || 26;
-          if(state.selectedWeek) document.getElementById('weekDropdown').value = state.selectedWeek;
-        } catch(e) { console.error("Error loading save state"); }
+    function resetData() {
+      if(confirm("Are you sure you want to delete all logs?")) {
+        let currentRaceDate = appData.raceDate;
+        localStorage.removeItem('5k_app_v2');
+        appData = { logs: {}, curWeek: 1, raceDate: currentRaceDate };
+        updateDynamicDates();
+        document.getElementById('weekSelect').value = 1;
+        renderWeek(1);
       }
     }
 
-    function clearAllData() {
-      if (confirm("Are you sure you want to completely erase all your logged runs and reset the plan?")) {
-        localStorage.removeItem('5k_adaptive_state_v2');
-        state.logs = {};
-        state.modifier = 1.0;
-        recalculateAdaptations();
-        renderCurrentWeek();
-        updateProgressTracker();
-      }
-    }
+    init();
   </script>
 </body>
 </html>
+
